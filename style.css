@@ -56,22 +56,30 @@ summary::-webkit-details-marker{display:none}summary::after{content:"+";font-wei
 details p{padding-bottom:24px;max-width:38em}
 #recit>div+div{margin-top:36px}#recit img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:14px}
 
-.carte{background:#fff;color:var(--encre);padding:clamp(24px,4vw,52px)}.nuit .carte .bouton{border-color:var(--encre)}
-#verrou p{margin:8px 0 20px}
 label,.choix legend{font-weight:500}
-input[type=text],.ligne input,select,textarea{width:100%;min-height:50px;padding:10px 14px;border:1px solid #7d8a80;border-radius:0;background:#fff;color:inherit;font:16px "Hanken Grotesk",system-ui,sans-serif}
-.ligne input{background:transparent;border-color:#fff}
+input[type=text],.ligne input,select,textarea{width:100%;min-height:50px;padding:10px 14px;border:1px solid #7d8a80;border-radius:0;background:transparent;color:inherit;font:16px "Hanken Grotesk",system-ui,sans-serif}
+.ligne input{border-color:#fff}
 fieldset{border:0;padding:0;margin:0}
-.personne{border-top:1px solid var(--trait);padding:24px 0;margin-top:18px}legend.nom{font-size:30px;float:left;width:100%;line-height:1.2;margin-bottom:8px}.nom+*{clear:both}
-.choix{display:flex;flex-wrap:wrap;align-items:center;margin:12px 0}.choix legend{float:left;margin-right:auto;padding:10px 0}
-.choix label{position:relative}.choix label+label{margin-left:-1px}.choix input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.choix span{display:block;padding:9px 26px;border:1px solid #7d8a80}
-.choix input:checked+span{background:var(--nuit);border-color:var(--nuit);color:#fff}.choix input:focus-visible+span{outline:2px solid #8a6f33;outline-offset:2px}
-.champ{margin:16px 0}.champ label{display:block;margin-bottom:6px}
-.erreur{font-weight:500}.erreur:not(:empty){margin-top:16px}header .erreur{color:#ffd9d0}.carte .erreur{color:#9b2219}
-#merci h3{font-size:36px;margin-bottom:10px}#merci ul{margin:18px 0 24px}#merci li{padding:10px 0;border-top:1px solid var(--trait)}#merci li b{font-size:22px;font-weight:500}
+/* Formulaire de réponse : lignes fines, sans cadre */
+.carte{max-width:600px;width:100%;justify-self:end}
+.carte input[type=text],.carte select,.carte textarea{min-height:40px;padding:6px 0;border-width:0 0 1px;border-color:#8fa096}
+.carte option{color:var(--encre)}.carte textarea{resize:vertical;display:block}
+.personne{border-top:1px solid #42564c;padding:18px 0 20px}.paire{padding-bottom:10px}.personne:first-child{border-top:0;padding-top:0}
+legend{padding:0}legend.nom{font-size:27px;float:left;width:100%;line-height:1.2;margin-bottom:4px}.nom+*{clear:both}
+.choix{display:flex;align-items:center;gap:0 8px;min-height:44px}.choix legend{float:left;margin-right:auto}
+.choix legend,.champ label{font-weight:400;color:#cbd5cd}
+.choix label{position:relative;flex:none}.choix input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choix span{display:block;min-width:58px;padding:5px 14px;border:1px solid #5c7266;text-align:center;font-size:15px}
+.choix label:hover span{border-color:#fff}
+.choix input:checked+span{background:#fff;border-color:#fff;color:var(--encre)}.choix input:focus-visible+span{outline:2px solid var(--or);outline-offset:2px}
+.paire{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 28px}
+.champ{margin:12px 0 0}.champ label{display:block;font-size:14px}
+.carte details{border:0;margin-top:14px}.carte summary{justify-content:flex-start;gap:10px;padding:10px 0;font:16px "Hanken Grotesk",system-ui,sans-serif}
+.carte form>.bouton{background:#fff;color:var(--encre)}.carte form>.bouton:hover{background:var(--or)}.carte .petit{color:#cbd5cd}
+.erreur{font-weight:500}.erreur:not(:empty){margin-top:16px}.nuit .erreur,header .erreur{color:#ffd9d0}
+#merci h3{font-size:36px;margin-bottom:10px}#merci ul{margin:18px 0 24px}#merci li{padding:10px 0;border-top:1px solid #42564c}#merci li b{font-size:22px;font-weight:500}
 footer{background:var(--nuit);color:#fff;border-top:1px solid #42564c;padding:44px max(5vw,20px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:26px}footer i{color:var(--or)}
 @media(max-width:800px){.cote,.trois,.deux{grid-template-columns:minmax(0,1fr)}.trois{margin-top:44px}}
 @media(max-width:700px){.branche{height:46%;max-width:none;left:-110px;opacity:.55}.branche.d{right:-110px}}
-@media(max-width:600px){#programme li{grid-template-columns:minmax(0,84px) minmax(0,1fr)}time{font-size:29px}.choix legend{width:100%;padding:4px 0}nav a:first-child{margin-left:0}}
+@media(max-width:600px){#programme li{grid-template-columns:minmax(0,84px) minmax(0,1fr)}time{font-size:29px}.paire{gap:0 20px}nav a:first-child{margin-left:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

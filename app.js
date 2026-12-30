@@ -88,19 +88,21 @@
     const r = foyer.reponse || {}, P = r.personnes || {};
     const blocs = foyer.membres.map(m => {
       const p = P[m.id] || {}, sel = el("select", {}, ...["Aucun", "Végétarien", "Autre"].map(v => el("option", { textContent: v, selected: p.regime === v })));
-      const repas = el("div", {}, champ("regime-" + m.id, "Régime alimentaire", sel), champ("allergies-" + m.id, "Allergies ou précisions", texte(p.allergies)));
+      const repas = el("div", { className: "paire" }, champ("regime-" + m.id, "Régime alimentaire", sel), champ("allergies-" + m.id, "Allergies ou précisions", texte(p.allergies)));
       const bloc = el("fieldset", { className: "personne" }, el("legend", { className: "nom", textContent: m.prenom }),
-        ouiNon("samedi-" + m.id, "Présent(e) le samedi", p.samedi),
-        foyer.brunch ? ouiNon("brunch-" + m.id, "Présent(e) au brunch du dimanche", p.brunch) : null, repas);
+        ouiNon("samedi-" + m.id, "Samedi", p.samedi),
+        foyer.brunch && m.brunch !== false ? ouiNon("brunch-" + m.id, "Brunch du dimanche", p.brunch) : null, repas);
       const maj = () => { repas.hidden = !bloc.querySelector('input[value="Oui"]:checked'); };
       bloc.addEventListener("change", maj); maj();
       return bloc;
     });
-    fR.replaceChildren(el("h3", { textContent: foyer.foyer }), ...blocs,
-      champ("contact-foyer", "E-mail ou téléphone", texte(r.contact, { required: true, autocomplete: "email" })),
-      ouiNon("navette", "Une navette vous intéresserait\u00a0?", r.navette, false),
-      champ("chanson", "La chanson qui vous fera danser", texte(r.chanson)),
-      champ("message", "Un mot pour les mariés", el("textarea", { rows: 3, maxLength: 1000, value: r.message || "" })),
+    fR.replaceChildren(...blocs,
+      el("div", { className: "personne" },
+        ouiNon("navette", "Une navette vous intéresserait\u00a0?", r.navette, false),
+        champ("contact-foyer", "E-mail ou téléphone", texte(r.contact, { required: true, autocomplete: "email" })),
+        el("details", { open: !!(r.chanson || r.message) }, el("summary", { textContent: "Ajouter une chanson ou un petit mot" }),
+          champ("chanson", "La chanson qui vous fera danser", texte(r.chanson)),
+          champ("message", "Un mot pour les mariés", el("textarea", { rows: 2, maxLength: 1000, value: r.message || "" })))),
       el("button", { className: "bouton", textContent: "Envoyer notre réponse" }),
       el("p", { className: "petit", textContent: "Vos réponses servent uniquement à organiser le mariage et seront supprimées ensuite." }));
     fR.lastChild.style.marginTop = "12px";
@@ -137,7 +139,7 @@
       el("h3", { textContent: vient ? "C'est noté, et nous sommes ravis\u00a0!" : "Merci de nous avoir prévenus." }),
       el("p", { textContent: vient ? "Vous pouvez modifier votre réponse jusqu'au 28 février." : "Vous allez nous manquer, et nous trinquerons à votre santé." }),
       el("ul", {}, ...foyer.membres.map(m => { const p = P[m.id] || {};
-        return el("li", {}, el("b", { textContent: m.prenom }), `\u00a0: samedi ${(p.samedi || "sans réponse").toLowerCase()}` + (foyer.brunch ? `, brunch ${(p.brunch || "sans réponse").toLowerCase()}` : "")); })), ...(foyer.ferme ? [] : [b]));
+        return el("li", {}, el("b", { textContent: m.prenom }), `\u00a0: samedi ${(p.samedi || "sans réponse").toLowerCase()}` + (foyer.brunch && m.brunch !== false ? `, brunch ${(p.brunch || "sans réponse").toLowerCase()}` : "")); })), ...(foyer.ferme ? [] : [b]));
     montrer(merci);
   };
 
@@ -158,7 +160,7 @@
     e.preventDefault();
     const d = new FormData(fR), v = n => (d.get(n) || "").toString().trim(), personnes = {};
     foyer.membres.forEach(m => {
-      const p = { samedi: v("samedi-" + m.id), brunch: foyer.brunch ? v("brunch-" + m.id) : "" };
+      const p = { samedi: v("samedi-" + m.id), brunch: foyer.brunch && m.brunch !== false ? v("brunch-" + m.id) : "" };
       const vient = p.samedi === "Oui" || p.brunch === "Oui";
       personnes[m.id] = { ...p, regime: vient ? v("regime-" + m.id) : "", allergies: vient ? v("allergies-" + m.id) : "" };
     });
