@@ -36,15 +36,12 @@
       href: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(l.nom + ", " + l.adresse) }));
   };
 
-  // Contacts, histoire, cadeaux
+  // Contacts, histoire
   $("#temoins").textContent = S.temoins ? `Parlez-en à nos témoins\u00a0: ${S.temoins}.` : "Parlez-en à nos témoins. Leurs coordonnées arrivent bientôt.";
   $("#contact").append(...(S.email ? ["Écrivez-nous\u00a0: ", lien("mailto:" + S.email, S.email), "."] : ["Écrivez-nous. Notre adresse arrive bientôt."]));
   if (S.histoire.length) $("#recit").append(...S.histoire.map(h => el("div", {},
     h.photo ? el("img", { src: h.photo, alt: h.titre, loading: "lazy" }) : null, el("h3", { textContent: h.titre }), el("p", { textContent: h.texte }))));
   else $("#recit").replaceWith(el("p", { className: "chapo", textContent: "La rencontre, la vie à deux, la demande\u00a0: nous vous raconterons tout ici très bientôt." }));
-  $("#cagnotte").append(...(https(S.cagnotte)
-    ? ["Si vous souhaitez nous gâter, ", lien(S.cagnotte, "une cagnotte est ouverte ici"), ", et une urne vous attendra sur place."]
-    : ["Si vous souhaitez nous gâter, une urne vous attendra sur place. Une cagnotte en ligne ouvrira aussi très bientôt."]));
 
   // ---- Réponses ----
   const appel = async corps => {

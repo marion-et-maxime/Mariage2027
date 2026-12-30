@@ -9,7 +9,6 @@ window.SITE = {
   // Laisser vide tant que l'information n'est pas connue.
   email: "",
   temoins: "",
-  cagnotte: "",
   photos: "",
 
   // Notre histoire : { titre, texte, photo } (photo facultative)
