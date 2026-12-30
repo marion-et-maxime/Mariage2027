@@ -1,0 +1,77 @@
+:root{color-scheme:light;--nuit:#1b2b25;--encre:#1b2622;--sauge:#e9ece4;--or:#d3bb85;--trait:#c9cfc4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:#fff;color:var(--encre);font:17px/1.65 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.date,.lieu,time,footer,li b,legend.nom{font-family:Cormorant,Garamond,Georgia,serif;font-weight:400}
+h1,h2,h3,p,ol,ul{margin:0}ol,ul{list-style:none;padding:0}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+#demo{background:#fff;font-size:14px;padding:10px max(5vw,16px);text-align:center}
+
+header{position:relative;display:grid;place-items:center;min-height:100svh;padding:clamp(56px,9vh,110px) max(5vw,20px);background:var(--nuit);color:#fff;overflow:hidden;text-align:center}
+.branche{position:absolute;bottom:-20px;left:0;height:92%;max-width:32vw}
+.branche.d{left:auto;right:0;bottom:auto;top:-20px;transform:rotate(180deg)}
+.titre{position:relative;width:min(100%,620px)}
+h1{font-size:clamp(64px,10vw,128px);line-height:.86;letter-spacing:-.02em}
+h1 i{display:block;font-size:.5em;line-height:1.1;color:var(--or)}
+.date{font-size:clamp(23px,2.6vw,30px);line-height:1.3;margin-top:30px}
+.mot{max-width:29em;margin:20px auto 34px;text-wrap:balance}
+#f-code label{display:block;margin-bottom:10px}
+.ligne{display:flex;max-width:380px;margin:0 auto 10px}
+.ligne input{flex:1;background:transparent;border:1px solid #fff;border-right:0;color:#fff;text-transform:uppercase;letter-spacing:.12em;text-align:center}
+.ligne .bouton{background:#fff;color:var(--encre);border-color:#fff}
+.petit{font-size:14px}#f-code .petit{max-width:26em;margin:auto}
+#bienvenue p{font:400 28px/1.3 Cormorant,Garamond,Georgia,serif;margin-bottom:16px}
+.bouton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 28px;border:1px solid var(--encre);border-radius:0;background:var(--encre);color:#fff;font:500 16px "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.nuit .bouton,header .bouton{border-color:#fff}.bouton:hover{background:#3b5247;color:#fff}.bouton:disabled{opacity:.6;cursor:wait}
+#changer{display:block;margin:10px auto 0;padding:10px;border:0;background:none;color:#fff;font:15px "Hanken Grotesk",system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#bienvenue .bouton{background:#fff;color:var(--encre)}#bienvenue .bouton:hover{background:var(--or)}
+
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--trait)}
+nav div{display:flex;gap:clamp(4px,2vw,28px);overflow-x:auto;padding:4px max(5vw,12px);scrollbar-width:none}
+nav a{flex:none;padding:12px 8px;text-decoration:none;font-size:16px}nav a:first-child{margin-left:auto}nav a:last-child{margin-right:auto}
+nav a:hover{text-decoration:underline}
+
+section{padding:clamp(64px,10vw,136px) max(5vw,20px)}section>div{max-width:1120px;margin:auto}
+h2{font-size:clamp(44px,6vw,72px);line-height:.98;letter-spacing:-.01em;margin-bottom:22px;text-wrap:balance}
+h3{font-size:28px;line-height:1.2}
+.chapo{font-size:19px;line-height:1.6;max-width:36em;margin-bottom:20px}
+.nuit{background:var(--nuit);color:#fff}.sauge{background:var(--sauge)}
+.cote{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 80px;align-items:start}
+#programme h3{padding-bottom:16px}#dimanche{margin-top:48px}
+#programme li{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:2px 24px;padding:22px 0;border-top:1px solid var(--trait);align-items:baseline}
+time{font-size:36px;line-height:1}
+#programme li b{display:block;font-size:28px;font-weight:500;line-height:1.15;margin-bottom:4px}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 80px;margin-top:44px}
+.deux article{border-top:1px solid var(--or);padding-top:24px}.deux h3{color:var(--or)}
+.lieu{font-size:34px;line-height:1.15;margin:12px 0 8px}.deux .bouton{margin-top:24px}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 48px;margin-top:64px}.trois b{display:block;font-weight:600}
+#hotels{margin:28px 0 14px;border-bottom:1px solid #b9c1b2}
+#hotels li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 20px;padding:14px 0;border-top:1px solid #b9c1b2;align-items:baseline}
+#hotels b{font-size:23px;font-weight:500;line-height:1.25}#hotels span:nth-child(even){text-align:right}#hotels a{white-space:nowrap}
+details{border-top:1px solid var(--trait)}details:last-child{border-bottom:1px solid var(--trait)}
+summary{display:flex;justify-content:space-between;gap:20px;padding:18px 0;font:500 25px/1.25 Cormorant,Garamond,Georgia,serif;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";font-weight:400}details[open] summary::after{content:"\2013"}
+details p{padding-bottom:24px;max-width:38em}
+#recit>div+div{margin-top:36px}#recit img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:14px}
+
+.carte{background:#fff;color:var(--encre);padding:clamp(24px,4vw,52px)}.nuit .carte .bouton{border-color:var(--encre)}
+#verrou p{margin:8px 0 20px}
+label,.choix legend{font-weight:500}
+input[type=text],.ligne input,select,textarea{width:100%;min-height:50px;padding:10px 14px;border:1px solid #7d8a80;border-radius:0;background:#fff;color:inherit;font:16px "Hanken Grotesk",system-ui,sans-serif}
+.ligne input{background:transparent;border-color:#fff}
+fieldset{border:0;padding:0;margin:0}
+.personne{border-top:1px solid var(--trait);padding:24px 0;margin-top:18px}legend.nom{font-size:30px;float:left;width:100%;line-height:1.2;margin-bottom:8px}.nom+*{clear:both}
+.choix{display:flex;flex-wrap:wrap;align-items:center;margin:12px 0}.choix legend{float:left;margin-right:auto;padding:10px 0}
+.choix label{position:relative}.choix label+label{margin-left:-1px}.choix input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choix span{display:block;padding:9px 26px;border:1px solid #7d8a80}
+.choix input:checked+span{background:var(--nuit);border-color:var(--nuit);color:#fff}.choix input:focus-visible+span{outline:2px solid #8a6f33;outline-offset:2px}
+.champ{margin:16px 0}.champ label{display:block;margin-bottom:6px}
+.erreur{font-weight:500}.erreur:not(:empty){margin-top:16px}header .erreur{color:#ffd9d0}.carte .erreur{color:#9b2219}
+#merci h3{font-size:36px;margin-bottom:10px}#merci ul{margin:18px 0 24px}#merci li{padding:10px 0;border-top:1px solid var(--trait)}#merci li b{font-size:22px;font-weight:500}
+footer{background:var(--nuit);color:#fff;border-top:1px solid #42564c;padding:44px max(5vw,20px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:26px}footer i{color:var(--or)}
+@media(max-width:800px){.cote,.trois,.deux{grid-template-columns:minmax(0,1fr)}.trois{margin-top:44px}}
+@media(max-width:700px){.branche{height:46%;max-width:none;left:-110px;opacity:.55}.branche.d{right:-110px}}
+@media(max-width:600px){#programme li{grid-template-columns:minmax(0,84px) minmax(0,1fr)}time{font-size:29px}.choix legend{width:100%;padding:4px 0}nav a:first-child{margin-left:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
