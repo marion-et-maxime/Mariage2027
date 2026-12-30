@@ -4,7 +4,7 @@ window.SITE = {
   etape: 1,
 
   // Adresse de l'application Google (voir LISEZMOI.md). Vide = démonstration, rien n'est envoyé.
-  api: "",
+  api: "https://script.google.com/macros/s/AKfycbyVz8QGiasow-sEFDi9f-BYZINdzs_vqLTsQYrmyzOvuOQGvvAz9kWsTI0WBtqNftP7Yg/exec",
 
   // Laisser vide tant que l'information n'est pas connue.
   email: "",
